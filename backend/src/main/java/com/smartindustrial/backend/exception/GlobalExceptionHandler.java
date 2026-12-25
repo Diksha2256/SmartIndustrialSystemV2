@@ -1,6 +1,7 @@
 package com.smartindustrial.backend.exception;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,7 +19,11 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleDuplicate(DuplicateResourceException ex) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
     }
-
+   
+        @ExceptionHandler(BadCredentialsException.class)
+    public ProblemDetail handleBadLogin(BadCredentialsException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleInvalid(MethodArgumentNotValidException ex) {
         String detail = String.join(", ", ex.getBindingResult().getFieldErrors().stream()
