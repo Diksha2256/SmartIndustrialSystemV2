@@ -35,6 +35,10 @@ public class SecurityConfig {
                     .hasAnyRole("ADMIN", "MANAGER", "OPERATOR")
                 .requestMatchers(HttpMethod.DELETE, "/api/assets/**").hasRole("ADMIN")
                 .requestMatchers("/api/assets/**").hasAnyRole("ADMIN", "MANAGER")
+                                .requestMatchers(HttpMethod.POST, "/api/maintenance")
+                    .hasAnyRole("ADMIN", "MANAGER")
+                .requestMatchers("/api/maintenance/**")
+                    .hasAnyRole("ADMIN", "MANAGER", "OPERATOR")
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));
         return http.build();
